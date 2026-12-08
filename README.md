@@ -64,7 +64,7 @@
 > Full detail: **[Where this data comes from](https://apievangelist.com/about/where-our-data-comes-from)**
 <!-- API-EVANGELIST-PROVENANCE:END -->
 
-Euler is a permissionless modular lending protocol that enables users to lend, borrow, and build custom lending markets without limits. The platform provides REST APIs for querying vaults, account positions, interest rates, liquidation thresholds, token prices, APYs, reward campaigns, and lending market analytics across multiple EVM-compatible networks.
+Euler is a permissionless modular lending protocol that enables users to lend, borrow, and launch custom lending markets without limits. It provides REST APIs for querying vaults, account positions, interest rates, liquidation thresholds, token prices, APYs, reward campaigns, and lending market analytics across multiple EVM-compatible networks. Euler aims to democratize access to lending infrastructure, allowing developers to integrate lending functionality into DeFi applications, wallets, and other financial services. The platform supports multiple EVM-compatible networks, offering flexible, composable financial primitives for a wide range of use cases.
 
 **Areas:** DeFi · Lending · Borrowing · Finance · Ethereum · Blockchain · Vault · Liquidation · Interest Rates · Permissionless
 
@@ -72,16 +72,13 @@ Euler is a permissionless modular lending protocol that enables users to lend, b
 
 Everything profiled for Euler Finance is published on APIs.io rather than in this repository. Start at the provider page — **[apis.io/providers/euler/](https://apis.io/providers/euler/)** — or go straight to one of the APIs or properties below.
 
-### APIs (24)
+### APIs (29)
 
 - [Euler Off-Chain Prices API](https://apis.io/apis/euler/euler-off-chain-prices-api/) — An unofficial REST endpoint for fetching USD-denominated asset prices for ERC-20 tokens across supported networks. Accepts chainId and comma-separated asset…
 - [Euler Subgraphs (GraphQL)](https://apis.io/apis/euler/euler-subgraphs-graphql/) — GraphQL-based subgraph endpoints hosted on Goldsky for querying indexed Euler V2 protocol data including vault states, account positions, borrow/supply…
 - [Euler V2 TypeScript SDK](https://apis.io/apis/euler/euler-v2-typescript-sdk/) — The recommended TypeScript entry point for applications, bots, scripts, and operational tooling built on Euler V2. Provides protocol data fetching, EVC…
-- [Euler Finance Accounts API](https://apis.io/apis/euler/euler-accounts-api/) — Account activity, discovered positions, and sub-account relationships. Legacy nested account payloads are flattened into account-vault rows in v3.
 - [Euler Finance APYs API](https://apis.io/apis/euler/euler-apys-api/) — Base and intrinsic APY surfaces. In v3, APY families are split into dedicated endpoints instead of being embedded inconsistently across larger payloads.
-- [Euler Finance Auth API](https://apis.io/apis/euler/euler-auth-api/) — Authentication and authorization conventions used across the API, including API keys, admin secrets, and rate-limit behavior.
 - [Euler Finance Chains API](https://apis.io/apis/euler/euler-chains-api/) — Chain inventory and per-chain protocol summaries. These replace ad-hoc chain-level aggregates from legacy APIs with explicit, cacheable resources.
-- [Euler Finance Curator API](https://apis.io/apis/euler/euler-curator-api/) — Curator-managed metadata such as labels, descriptions, and visibility controls. This is the operator-owned customization surface in v3.
 - [Euler Finance Earn API](https://apis.io/apis/euler/euler-earn-api/) — Euler Earn vault resources and historical data. These endpoints are separate from EVK vaults and should be modeled independently in client code.
 - [Euler Finance Entities API](https://apis.io/apis/euler/euler-entities-api/) — Platform-admin managed KYBed organization profiles used as backend-owned label and control-plane resources.
 - [Euler Finance EVC API](https://apis.io/apis/euler/euler-evc-api/) — Ethereum Vault Connector account event resources. These are separate from account position snapshots and are intended for event-level inspection.
@@ -97,11 +94,25 @@ Everything profiled for Euler Finance is published on APIs.io rather than in thi
 - [Euler Finance Tokens API](https://apis.io/apis/euler/euler-tokens-api/) — Token metadata, protocol classifications, and related static reference data used throughout the API.
 - [Euler Finance Usage API](https://apis.io/apis/euler/euler-usage-api/) — API usage and API key analytics. These endpoints are intended for operators and consumers tracking traffic, rate limits, and key-level activity.
 - [Euler Finance Vaults API](https://apis.io/apis/euler/euler-vaults-api/) — Canonical vault resources, vault history, holders, borrowers, and open-interest views. In v3, vault detail is decomposed into focused endpoints instead of…
+- [Euler Finance Activity API](https://apis.io/apis/euler/euler-activity-api/) — Normalized vault and owner event timelines with explicit per-chain source coverage and cursor pagination.
+- [Euler Finance Changes API](https://apis.io/apis/euler/euler-changes-api/) — Change requests for managed data. Every data area (token images, price sources, and later ones) goes through the same routes, with server-side checks, a…
+- [Euler Finance Compliance API](https://apis.io/apis/euler/euler-compliance-api/) — Capability-gated address screening for trusted server-side consumers.
+- [Euler Finance Images API](https://apis.io/apis/euler/euler-images-api/) — Stable, extensionless image URLs and the authenticated image catalog used by Euler applications.
+- [Euler Finance Labels API](https://apis.io/apis/euler/euler-labels-api/) — The labeling system behind the Toolbox: entity and product profiles, vault labels, vault assessments, geo policies, and label publishing. The address that…
+- [Euler Finance Securitize API](https://apis.io/apis/euler/euler-securitize-api/) — Securitize collateral vaults, which the Securitize factory deploys and the issuer governs. Separate from the EVK routes, which never list them.
+- [Euler Finance Accounts API](https://apis.io/apis/euler/euler-accounts-api/) — Account activity, discovered positions, and sub-account relationships. Legacy nested account payloads are flattened into account-vault rows in v3.
+- [Euler Finance Governance API](https://apis.io/apis/euler/euler-governance-api/) — Governor suites, their timelocks and cap risk stewards, current role holders, timelock operations, and role change history.
 - [Euler Finance Graph QL API](https://apis.io/apis/euler/euler-graph-ql-api/) — Controlled GraphQL passthrough endpoints for indexer-backed data exploration and compatibility workflows.
 
 ### Published properties
 
 Each property below is a page on APIs.io carrying the machine-readable artifact and what it says.
+
+#### AsyncAPI (1)
+
+Event-driven and webhook contracts.
+
+- [Euler Webhooks](https://apis.io/asyncapis/euler/euler-webhooks/)
 
 #### GraphQL (1)
 
@@ -113,9 +124,9 @@ GraphQL schemas.
 
 Which operations an agent can call, which act, and which need a human in the loop.
 
-- [Euler Agentic Access](https://apis.io/agentic-access/euler/euler-agentic-access/)
+- [Euler Finance Agentic Access](https://apis.io/agentic-access/euler/euler-agentic-access/)
 
-#### JSON Schema (108)
+#### JSON Schema (170)
 
 The data models the API reads and writes.
 
@@ -144,7 +155,7 @@ The data models the API reads and writes.
 - [EarnStrategyAllocationCap](https://apis.io/schemas/euler/earn-strategy-allocation-cap/)
 - [EarnVaultBatchItem](https://apis.io/schemas/euler/earn-vault-batch-item/)
 - [EarnVaultBatchMeta](https://apis.io/schemas/euler/earn-vault-batch-meta/)
-- …and 83 more published on APIs.io
+- …and 145 more published on APIs.io
 
 #### JSON-LD (1)
 
@@ -209,19 +220,20 @@ Postman and Open Collection request collections.
 - [Euler Data API (V3) Accounts Usage API](https://apis.io/collections/euler/open-euler-usage-api/)
 - [Euler Data API (V3) Accounts Vaults API](https://apis.io/collections/euler/open-euler-vaults-api/)
 
-#### Governance rules (1)
+#### Governance rules (2)
 
 Spectral rulesets for the provider's contracts.
 
 - [Euler Finance — jsonschema rules](https://apis.io/rules/euler/euler-jsonschema-spectral-rules/)
+- [Euler Finance API Rules](https://apis.io/rules/euler/euler-rules/)
 
 #### Security (3)
 
 Authentication, trust centre, and vulnerability disclosure.
 
-- [Euler Authentication](https://apis.io/security/euler/euler-authentication/)
-- [Euler Domain Security](https://apis.io/security/euler/euler-domain-security/)
-- [Euler Vulnerability Disclosure](https://apis.io/security/euler/euler-vulnerability-disclosure/)
+- [Euler Finance Authentication](https://apis.io/security/euler/euler-authentication/)
+- [Euler Finance Domain Security](https://apis.io/security/euler/euler-domain-security/)
+- [Euler Finance Vulnerability Disclosure](https://apis.io/security/euler/euler-vulnerability-disclosure/)
 
 #### Plans and pricing (1)
 
@@ -233,7 +245,7 @@ Published plans, tiers and prices.
 
 Published request limits.
 
-- [Euler V3 Api](https://apis.io/rate-limits/euler/euler-v3-api/)
+- [Euler Finance V3 Api](https://apis.io/rate-limits/euler/euler-v3-api/)
 
 #### FinOps (1)
 
@@ -247,26 +259,29 @@ Links to the company's own pages. This repository publishes no copy of their spe
 
 - [Website](https://www.euler.finance/)
 - [Documentation](https://docs.euler.finance/)
+- [Getting started](https://docs.euler.finance/use/getting-started)
+- [API reference](https://docs.euler.finance/reference/)
 - [Blog](https://www.euler.finance/blog)
-- [Terms of service](https://www.euler.finance/terms-of-service)
+- [Security](https://www.euler.finance/security)
+- [Terms of service](https://www.euler.finance/terms)
 - [Privacy policy](https://www.euler.finance/privacy-policy)
 - [GitHub](https://github.com/euler-xyz/)
 - [Status](https://status.euler.finance)
 
 ## API Evangelist rating
 
-**Kin Score 32.4** — thin · rubric 0.24.0 · scored 2026-10-17
+**Kin Score 36.6** — thin · rubric 0.30.0 · scored 2026-12-05
 
 | Facet | Score |
 |---|---|
 | Discoverability | 73.2 |
-| Contract quality | 48.0 |
+| Contract quality | 58.1 |
 | Contract governance | 9.8 |
-| Operational transparency | 15.8 |
+| Operational transparency | 26.2 |
 | Developer ergonomics | 28.6 |
-| Access clarity | 15.8 |
+| Access clarity | 17.0 |
 
-**Agent readiness 30.6** — agent-ready
+**Agent readiness 35.1** — agent-ready
 
 | Agent-readiness dimension | Result |
 |---|---|
@@ -284,11 +299,18 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Well Known Catalog | — |
 | Consent Identity | — |
 | Agent Card | — |
-| Dry Run Mode | — |
+| Dry Run Mode | yes |
 | Delegated Identity | — |
 | Protected Resource Metadata | — |
 | Dynamic Client Registration | — |
 | Agentic Commerce | — |
+| Pagination Ratio | partial |
+| Operation Distinctiveness | distinct |
+| MCP Tool Quality | na |
+| Onboarding Descriptor | — |
+| Dns Aid Index | na |
+| Markdown Negotiation | yes |
+| Unattended Agent Grants | na |
 
 **Regulatory alignment 26.5** — Horizontal (data, software, accessibility, platform)
 
