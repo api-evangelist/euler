@@ -126,7 +126,7 @@ Which operations an agent can call, which act, and which need a human in the loo
 
 - [Euler Finance Agentic Access](https://apis.io/agentic-access/euler/euler-agentic-access/)
 
-#### JSON Schema (170)
+#### JSON Schema (179)
 
 The data models the API reads and writes.
 
@@ -155,7 +155,7 @@ The data models the API reads and writes.
 - [EarnStrategyAllocationCap](https://apis.io/schemas/euler/earn-strategy-allocation-cap/)
 - [EarnVaultBatchItem](https://apis.io/schemas/euler/earn-vault-batch-item/)
 - [EarnVaultBatchMeta](https://apis.io/schemas/euler/earn-vault-batch-meta/)
-- …and 145 more published on APIs.io
+- …and 154 more published on APIs.io
 
 #### JSON-LD (1)
 
